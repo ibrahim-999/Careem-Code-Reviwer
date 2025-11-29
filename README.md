@@ -1,73 +1,32 @@
-# React + TypeScript + Vite
+# AI Code Review Assistant - Careem Submission
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Candidate:** Ibrahim Khalaf
+**Category:** Challenge #3 - Code Review Assistant
 
-Currently, two official plugins are available:
+**Live Demo:** https://careem-code-reviwer.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+**GitHub Repo:** https://github.com/ibrahim-999/careem-code-reviewer
 
-## React Compiler
+## Summary
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+I built an AI Code Review Assistant using React, TypeScript, and Claude API that analyzes code snippets and provides three actionable improvements plus one positive reinforcement. The tool focuses on readability, performance, and best practices for modern JavaScript/TypeScript code. Built with React 18 and TypeScript to demonstrate proficiency in Careem's tech stack, it features a clean component architecture, proper type safety, and RESTful API integration. The assistant helps developers get quick feedback before peer review, reducing review cycles and improving code quality. Completed in 60 minutes using modern tooling and deployed on Vercel.
 
-## Expanding the ESLint configuration
+## Tech Stack
+- React 18 + TypeScript
+- Claude Sonnet 4 API
+- Vite build tool
+- Vercel deployment
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## How It Works
+1. Paste any code snippet (JavaScript, TypeScript, React, etc.)
+2. Click "Review Code"
+3. AI analyzes and returns:
+    - One positive aspect
+    - Three specific improvements
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Skills Demonstrated
+- React + TypeScript proficiency
+- RESTful API integration
+- Modern component architecture
+- Clean code practices
+- Production deployment
