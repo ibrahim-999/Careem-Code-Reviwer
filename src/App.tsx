@@ -1,35 +1,47 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from 'react';
+import CodeInput from './components/CodeInput';
+import ReviewResults from './components/ReviewResults';
+import { reviewCode } from './services/claudeApi';
+import { ReviewResult } from './types/index';
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+    const [code, setCode] = useState('');
+    const [result, setResult] = useState<ReviewResult | null>(null);
+    const [loading, setLoading] = useState(false);
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    const handleReview = async () => {
+        if (!code.trim()) return;
+        setLoading(true);
+        try {
+            const review = await reviewCode(code);
+            setResult(review);
+        } catch (error) {
+            alert('Error reviewing code');
+        }
+        setLoading(false);
+    };
+
+    return (
+        <div style={{ maxWidth: '800px', margin: '40px auto', padding: '20px' }}>
+            <h1 style={{ marginBottom: '20px' }}>AI Code Review Assistant</h1>
+            <CodeInput value={code} onChange={setCode} />
+            <button
+                onClick={handleReview}
+                disabled={loading || !code.trim()}
+                style={{
+                    marginTop: '16px',
+                    padding: '12px 24px',
+                    background: '#007bff',
+                    color: 'white',
+                    border: 'none',
+                    borderRadius: '8px',
+                    cursor: 'pointer',
+                    fontSize: '16px'
+                }}
+            >
+                {loading ? 'Analyzing...' : 'Review Code'}
+            </button>
+            <ReviewResults result={result} loading={loading} />
+        </div>
+    );
 }
-
-export default App
